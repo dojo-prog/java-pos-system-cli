@@ -9,8 +9,10 @@ import com.doj0.domain.enums.PaymentStatus;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.Setter;
 
 @Getter
+@Setter
 @AllArgsConstructor
 public class Payment {
 
