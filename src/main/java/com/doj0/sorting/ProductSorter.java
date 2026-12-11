@@ -6,15 +6,15 @@ import com.doj0.domain.model.Product;
 
 public class ProductSorter {
 
-    public final Comparator<Product> BY_CREATED_AT 
+    public static final Comparator<Product> BY_CREATED_AT 
         = Comparator.comparing(Product::getCreatedAt);
 
-    public final Comparator<Product> BY_NAME 
+    public static final Comparator<Product> BY_NAME 
         = Comparator.comparing(Product::getName);
     
-    public final Comparator<Product> BY_PRICE 
+    public static final Comparator<Product> BY_PRICE 
         = Comparator.comparing(Product::getPrice);
 
-    public final Comparator<Product> BY_STOCK 
+    public static final Comparator<Product> BY_STOCK 
         = Comparator.comparing(Product::getStockQuantity);
 }
