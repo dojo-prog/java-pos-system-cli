@@ -10,7 +10,7 @@ import lombok.Getter;
 
 @Getter
 @AllArgsConstructor
-public class FilterPayementDto {
+public class FilterPaymentDto {
 
     private PaymentMethod method;
     private PaymentStatus status;

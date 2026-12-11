@@ -8,7 +8,7 @@ import lombok.Getter;
 
 @Getter
 @AllArgsConstructor
-public class UpdatePayementDto {
+public class UpdatePaymentDto {
 
     private PaymentMethod method;
     private PaymentStatus status;
