@@ -41,4 +41,16 @@ public class DiscountFileMapper extends FileMapper {
             );
         }
     }
+
+    public String toCsvRow(Discount discount) {
+        
+        return String.join(",", 
+            resolveColValue(discount.getId()),
+            resolveColValue(discount.getName()),
+            resolveColValue(discount.getType()),
+            resolveColValue(discount.getValue()),
+            resolveColValue(discount.getMinimumPurchase()),
+            resolveColValue(discount.isActive())
+        );
+    }
 }
