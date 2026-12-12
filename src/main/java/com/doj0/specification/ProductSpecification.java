@@ -1,6 +1,7 @@
 package com.doj0.specification;
 
 import java.math.BigDecimal;
+import java.util.UUID;
 import java.util.function.Predicate;
 
 import com.doj0.domain.model.Product;
@@ -35,6 +36,10 @@ public class ProductSpecification {
 
     public Predicate<Product> isActive() {
         return p -> p.isActive();
+    }
+
+    public Predicate<Product> matchesId(UUID id) {
+        return p -> p.getId().equals(id);
     }
 
     public Predicate<Product> matchesName(String name) {

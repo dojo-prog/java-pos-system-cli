@@ -1,5 +1,6 @@
 package com.doj0.specification;
 
+import java.util.UUID;
 import java.util.function.Predicate;
 
 import com.doj0.domain.enums.PaymentMethod;
@@ -18,5 +19,9 @@ public class PaymentSpecification {
         PaymentStatus status
     ) {
         return p -> p.getStatus() == status;
+    }
+
+    public Predicate<Payment> matchesId(UUID id) {
+        return p -> p.getId().equals(id);
     }
 }

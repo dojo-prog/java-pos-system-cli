@@ -1,6 +1,7 @@
 package com.doj0.specification;
 
 import java.math.BigDecimal;
+import java.util.UUID;
 import java.util.function.Predicate;
 
 import com.doj0.domain.enums.DiscountType;
@@ -28,6 +29,10 @@ public class DiscountSpecification {
 
     public Predicate<Discount> isActive() {
         return d -> d.isActive();
+    }
+
+    public Predicate<Discount> matchesId(UUID id) {
+        return d -> d.getId().equals(id);
     }
     
     public Predicate<Discount> matchesName(String name) {
