@@ -10,6 +10,8 @@ import lombok.Getter;
 @AllArgsConstructor
 public class SaleItem {
 
+    private final Sale sale;
+
     private final UUID productId;
     private final String sku;
     private final String productName;

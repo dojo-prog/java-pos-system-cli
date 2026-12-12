@@ -9,6 +9,7 @@ import lombok.Setter;
 @AllArgsConstructor
 public class CartItem {
 
+    private Cart cart;
     private Product product;
     private int quantity;
 }
