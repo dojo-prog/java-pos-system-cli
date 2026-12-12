@@ -3,11 +3,9 @@ package com.doj0.repository.file;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.IOException;
-import java.nio.file.AtomicMoveNotSupportedException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.nio.file.StandardCopyOption;
 import java.nio.file.StandardOpenOption;
 import java.util.HashMap;
 import java.util.List;
@@ -22,6 +20,7 @@ import com.doj0.repository.ProductRepository;
 import com.doj0.specification.ProductSpecification;
 
 public class FileProductRepository 
+    extends FileRepository
     implements ProductRepository  {
 
     private final Path path = Paths.get("data/products.csv");
@@ -37,7 +36,7 @@ public class FileProductRepository
     ) {
         this.fileMapper = fileMapper;
         this.specification = specification;
-        initializeFile();
+        initializeFile(path, FILE_HEADER, "Product");
     }
 
     @Override
@@ -85,20 +84,7 @@ public class FileProductRepository
 
             }
 
-            try {
-                Files.move(
-                    temp, 
-                    path, 
-                    StandardCopyOption.REPLACE_EXISTING,
-                    StandardCopyOption.ATOMIC_MOVE
-                );
-            } catch (AtomicMoveNotSupportedException e) {
-                Files.move(
-                    temp, 
-                    path, 
-                    StandardCopyOption.REPLACE_EXISTING
-                );
-            }
+            moveTempToMain(temp, path);
 
         } catch (IOException e) {
             throw new RuntimeException(
@@ -146,29 +132,6 @@ public class FileProductRepository
     public boolean existsByName(String name) {
         return findAll().stream()
             .anyMatch(specification.matchesName(name)); 
-    }
-
-    // ===
-
-    private void initializeFile() {
-        try (BufferedWriter writer = Files.newBufferedWriter(path)) {
-            Files.createDirectories(path.getParent());
-
-
-            if (Files.notExists(path)) {
-                Files.createFile(path);
-
-                writer.write(FILE_HEADER);
-                writer.newLine();
-            } 
-
-        } catch (IOException e) {
-            throw new RuntimeException(
-                "Unable to initialize products file",
-                e
-            );
-        }
-
     }
 
 }
