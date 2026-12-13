@@ -36,4 +36,9 @@ public class ProductValidator extends Validator {
             );
         }
     }
+
+    public void validateUpdateStock(int quantity) {
+        validateAmount(quantity, "Quantity", 1, 9999);
+    }
+
 }
