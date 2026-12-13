@@ -11,4 +11,8 @@ public interface SaleItemRepository {
     Map<UUID, List<SaleItem>> loadSaleItems();
 
     List<SaleItem> findSaleItems(UUID saleId);
+
+    SaleItem save(UUID saleId, SaleItem si);
+
+    List<SaleItem> saveItems(UUID saleId, List<SaleItem> saleItems);
 }
