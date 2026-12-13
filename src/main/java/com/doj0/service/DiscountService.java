@@ -84,10 +84,6 @@ public class DiscountService {
             discount.setValue(dto.getValue());
         }
 
-        if (dto.getValue() != null) {
-            discount.setValue(dto.getValue());
-        }
-
         if (dto.getMinimumPurchase() != null) {
             discount.setMinimumPurchase(dto.getMinimumPurchase());
         }
