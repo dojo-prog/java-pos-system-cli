@@ -125,13 +125,26 @@ public class FileCartItemRepository
     }
 
     @Override
-    public List<CartItem> findCartItems(UUID cartId) {
-        return loadCartItems().get(cartId);
+    public Map<UUID, CartItem> findCartItems(UUID cartId) {
+        List<CartItem> list = loadCartItems().get(cartId);
+
+        Map<UUID, CartItem> cartItems = new HashMap<>();
+
+        for (CartItem ci : list) {
+            cartItems.put(
+                ci.getProduct().getId(), 
+                ci
+            );
+        }
+
+        return cartItems;
     }
 
     @Override
     public Optional<CartItem> findByCartAndProduct(UUID cartId, UUID productId) {
-        return findCartItems(cartId).stream()
+        return loadCartItems()
+            .get(cartId)
+            .stream()
             .filter(ci -> 
                 ci.getProduct().getId().equals(productId)
             )

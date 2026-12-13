@@ -3,7 +3,7 @@ package com.doj0.service;
 import java.time.Clock;
 import java.time.LocalDateTime;
 import java.util.List;
-import java.util.Optional;
+import java.util.Map;
 import java.util.UUID;
 
 import com.doj0.domain.model.Cart;
@@ -30,7 +30,7 @@ public class CartService {
     }
 
     public Cart getLatestCart() {
-        return cartRepository.findLatestCart().orElseGet(() ->
+        Cart cart = cartRepository.findLatestCart().orElseGet(() ->
             cartRepository.save(
                 new Cart(
                     UUID.randomUUID(),
@@ -41,15 +41,17 @@ public class CartService {
                 )
             )
         );
+
+        cart.setItems(getLatestCartItems());
+
+        return cart;
     }
 
-    public List<CartItem> getCartItems(UUID cartId) {
+    public Map<UUID, CartItem> getCartItems(UUID cartId) {
         return cartItemRepository.findCartItems(cartId);
     }
 
-    public List<CartItem> getLatestCartItems(
-
-    ) {
+    public Map<UUID, CartItem> getLatestCartItems() {
         return cartItemRepository.findCartItems(
             getLatestCart().getId()
         );
@@ -68,20 +70,11 @@ public class CartService {
                 new ProductNotFoundException()
             );
         
-        List<CartItem> latestItems = getLatestCartItems();
+        Map<UUID, CartItem> latestItems = getLatestCartItems();
         
-        Optional<CartItem> existing = latestItems
-            .stream()
-            .filter(ci -> 
-                ci.getProduct().getId().equals(
-                    product.getId()
-                )
-            )
-            .findFirst();
+        CartItem ci = latestItems.get(product.getId());
 
-        if (existing.isPresent()) {
-            CartItem ci = existing.get();
-
+        if (ci != null) {
             int newQty = ci.getQuantity() + quantity;
 
             if (newQty > product.getStockQuantity()) {
@@ -110,14 +103,10 @@ public class CartService {
     }
     
     public void removeFromCart(UUID productId) {
-        Optional<CartItem> existing = getLatestCartItems()
-            .stream()
-            .filter(ci ->
-                ci.getProduct().getId().equals(productId)   
-            ) 
-            .findFirst();
+        CartItem ci = getLatestCartItems()
+            .get(productId);
 
-        if (existing.isEmpty()) {
+        if (ci == null) {
             throw new IllegalArgumentException(
                 "Cart item not found"
             );
@@ -125,7 +114,7 @@ public class CartService {
 
         cartItemRepository.delete(
             getLatestCart().getId(), 
-            existing.get()
+            ci
         );
     }
 
@@ -135,24 +124,18 @@ public class CartService {
                 new ProductNotFoundException()
             );
         
-        Optional<CartItem> existing = getLatestCartItems()
-            .stream()
-            .filter(ci ->
-                ci.getProduct().getId().equals(productId)   
-            ) 
-            .findFirst();
+        CartItem ci = getLatestCartItems()
+            .get(productId);
 
-        if (existing.isEmpty()) {
+        if (ci == null) {
             throw new IllegalArgumentException(
                 "Cart item not found"
             );
         }
 
-        CartItem ci = existing.get();
-
         if (quantity > product.getStockQuantity()) {
             throw new IllegalArgumentException(
-                "Insufficient productstock quantity"
+                "Insufficient product stock quantity"
             );
         }
 

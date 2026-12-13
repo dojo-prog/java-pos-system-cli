@@ -11,7 +11,7 @@ public interface CartItemRepository {
 
     Map<UUID, List<CartItem>> loadCartItems();
 
-    List<CartItem> findCartItems(UUID cartId); 
+    Map<UUID, CartItem> findCartItems(UUID cartId); 
 
     Optional<CartItem> findByCartAndProduct(
         UUID cartId, 
