@@ -26,6 +26,10 @@ public class SaleService {
         return saleRepository.findSales(filters);
     }
 
+    public Sale saveSale(Sale sale) {
+        return saleRepository.save(sale);
+    }
+
     public Sale getSaleById(UUID id) {
         Sale sale = saleRepository.findSaleById(id)
             .orElseThrow(() ->
@@ -39,5 +43,12 @@ public class SaleService {
 
     public List<SaleItem> getSaleItems(UUID saleId) {
         return saleItemRepository.findSaleItems(saleId);
+    }
+
+    public List<SaleItem> saveSaleItems(
+        UUID saleId, 
+        List<SaleItem> saleItems
+    ) {
+        return saleItemRepository.saveItems(null, saleItems);
     }
 }

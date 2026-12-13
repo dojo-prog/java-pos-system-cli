@@ -53,6 +53,10 @@ public class PaymentService {
         );
     }
 
+    public Payment savePayment(Payment payment) {
+        return paymentRepository.save(payment);
+    }
+
     public Payment updatePayment(UUID id, UpdatePaymentDto dto) {
         Payment payment = getPaymentById(id);
 
