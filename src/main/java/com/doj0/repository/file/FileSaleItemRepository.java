@@ -23,8 +23,8 @@ public class FileSaleItemRepository
     extends FileRepository
     implements SaleItemRepository {
 
-    private final Path path = Paths.get("data/carts");
-    private final Path temp = path.resolveSibling("carts.tmp");
+    private final Path path = Paths.get("data/saleItems.csv");
+    private final Path temp = path.resolveSibling("saleItems.tmp");
     private final String FILE_HEADER = "saleId,productId,productSku,productName,unitPrice,quantity,lineTotal";
 
     private SaleItemFileMapper fileMapper;
