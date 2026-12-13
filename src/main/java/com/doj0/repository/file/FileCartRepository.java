@@ -113,10 +113,11 @@ public class FileCartRepository
     }
 
     @Override
-    public void save(Cart cart) {
+    public Cart save(Cart cart) {
         Map<UUID, Cart> carts = loadCarts();
         carts.put(cart.getId(), cart);
         saveCarts(carts);
+        return cart;
     }
 
     @Override
