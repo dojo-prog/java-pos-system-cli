@@ -30,19 +30,11 @@ public class CartService {
     }
 
     public Cart getLatestCart() {
-        Cart cart = cartRepository.findLatestCart().orElseGet(() ->
-            cartRepository.save(
-                new Cart(
-                    UUID.randomUUID(),
-                    null,
-                    LocalDateTime.now(clock),
-                    null,
-                    false
-                )
-            )
-        );
+        Cart cart = resolveLatestCart();
 
-        cart.setItems(getLatestCartItems());
+        cart.setItems(
+            cartItemRepository.findCartItems(cart.getId())
+        );
 
         return cart;
     }
@@ -53,7 +45,21 @@ public class CartService {
 
     public Map<UUID, CartItem> getLatestCartItems() {
         return cartItemRepository.findCartItems(
-            getLatestCart().getId()
+            resolveLatestCart().getId()
+        );
+    }
+
+    private Cart resolveLatestCart() {
+        return cartRepository.findLatestCart().orElseGet(() ->
+            cartRepository.save(
+                new Cart(
+                    UUID.randomUUID(),
+                    null,
+                    LocalDateTime.now(clock),
+                    null,
+                    false
+                )
+            )
         );
     }
 
