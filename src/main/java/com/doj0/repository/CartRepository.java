@@ -13,5 +13,9 @@ public interface CartRepository {
 
     List<Cart> findAllCarts();
 
+    Optional<Cart> findLatestCart();
+
+    void save(Cart cart);
+
     Optional<Cart> findById(UUID id);
 }
