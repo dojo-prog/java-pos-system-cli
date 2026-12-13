@@ -49,6 +49,6 @@ public class SaleService {
         UUID saleId, 
         List<SaleItem> saleItems
     ) {
-        return saleItemRepository.saveItems(null, saleItems);
+        return saleItemRepository.saveItems(saleId, saleItems);
     }
 }
