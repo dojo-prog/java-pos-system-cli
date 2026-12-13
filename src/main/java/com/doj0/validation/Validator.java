@@ -80,7 +80,7 @@ public class Validator {
         if (value.compareTo(max) > 0) {
             throw new IllegalArgumentException(
                 fieldName + " cannot exceed "
-                + min 
+                + max 
             );
         }
     }
@@ -96,7 +96,7 @@ public class Validator {
         if (value.compareTo(BigDecimal.valueOf(max)) > 0) {
             throw new IllegalArgumentException(
                 fieldName + " cannot exceed "
-                + min 
+                + max 
             );
         }
     }
@@ -112,7 +112,7 @@ public class Validator {
         if (value.compareTo(Integer.valueOf(max)) > 0) {
             throw new IllegalArgumentException(
                 fieldName + " cannot exceed "
-                + min 
+                + max 
             );
         }
     }
