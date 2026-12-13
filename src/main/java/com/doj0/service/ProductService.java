@@ -112,6 +112,46 @@ public class ProductService {
         productRepository.delete(product);
     }
 
+    public Product addStock(UUID id, int quantity) {
+        Product product = getProductById(id);
+
+        validator.validateUpdateStock(quantity);
+
+        product.setStockQuantity(
+            product.getStockQuantity() + quantity
+        );
+
+        return productRepository.save(product);
+    }
+
+    public Product reduceStock(UUID id, int quantity) {
+        Product product = getProductById(id);
+
+        validator.validateUpdateStock(quantity);
+        
+        int newQty = product.getStockQuantity() - quantity;
+
+        if (newQty < 0) {
+            throw new IllegalArgumentException(
+                "Insufficent product stock"
+            );
+        }
+
+        product.setStockQuantity(newQty);
+
+        return productRepository.save(product);
+    }
+
+    public Product updateStock(UUID id, int quantity) {
+        Product product = getProductById(id);
+
+        validator.validateUpdateStock(quantity);
+    
+        product.setStockQuantity(quantity);
+
+        return productRepository.save(product);
+    }
+
     // Helpers
 
     private String generateSku(String productName) {
