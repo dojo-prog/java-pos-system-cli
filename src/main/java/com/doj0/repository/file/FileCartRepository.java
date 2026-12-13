@@ -22,7 +22,7 @@ public class FileCartRepository
     extends FileRepository
     implements CartRepository {
 
-    private final Path path = Paths.get("data/carts");
+    private final Path path = Paths.get("data/carts.csv");
     private final Path temp = path.resolveSibling("carts.tmp");
     private final String FILE_HEADER = "id,createdAt,updatedAt,checkedOut";
 
