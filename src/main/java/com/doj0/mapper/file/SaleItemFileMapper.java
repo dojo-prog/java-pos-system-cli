@@ -51,6 +51,8 @@ public class SaleItemFileMapper extends FileMapper {
         return String.join(",", 
             resolveColValue(saleItem.getSale().getId()),
             resolveColValue(saleItem.getProductId()),
+            resolveColValue(saleItem.getSku()),
+            resolveColValue(saleItem.getProductName()),
             resolveColValue(saleItem.getUnitPrice()),
             resolveColValue(saleItem.getQuantity()),
             resolveColValue(saleItem.getLineTotal())
