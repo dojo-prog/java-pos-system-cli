@@ -78,6 +78,7 @@ public class CheckoutService {
 
         sale.setSubtotal(subtotal);
         sale.setTotalAmount(total);
+        sale.getPayment().setAmountDue(total);
         
         // Stock Reductions
         for (CartItem ci : cartItems.values()) {
@@ -109,6 +110,8 @@ public class CheckoutService {
         Sale savedSale = saleService.saveSale(sale);
         saleService.saveSaleItems(savedSale.getId(), saleItems);
         paymentService.savePayment(sale.getPayment());
+
+        cartService.checkoutCart(cart);
 
         return savedSale;
     }
