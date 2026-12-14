@@ -43,7 +43,7 @@ public class FileSaleItemRepository
 
     @Override
     public Map<UUID, List<SaleItem>> loadSaleItems() {
-        try (BufferedReader reader = Files.newBufferedReader(null)) {
+        try (BufferedReader reader = Files.newBufferedReader(path)) {
             
             String line; 
             reader.readLine();
@@ -60,6 +60,7 @@ public class FileSaleItemRepository
                     new ArrayList<>()
                 );
                 list.add(si);
+                saleItems.put(saleId, list);
             }
 
             return saleItems;
@@ -93,6 +94,7 @@ public class FileSaleItemRepository
                         writer.write(
                             fileMapper.toCsvRow(si)
                         );
+                        writer.newLine();
                     }
                 }
             }
@@ -109,14 +111,24 @@ public class FileSaleItemRepository
 
     @Override
     public List<SaleItem> findSaleItems(UUID saleId) {
-        return loadSaleItems().get(saleId);
+        List<SaleItem> items = loadSaleItems().get(saleId);
+
+        if (items == null) {
+            return new ArrayList<>();
+        }
+
+        return items;
     }
 
     @Override
     public SaleItem save(UUID saleId, SaleItem saleItem) {
         Map<UUID, List<SaleItem>> saleItems = loadSaleItems();
-        List<SaleItem> list = saleItems.get(saleId);
+        List<SaleItem> list = saleItems.getOrDefault(
+            saleId,
+            new ArrayList<>()
+        );
         list.add(saleItem);
+        saleItems.put(saleId, list);
         saveSaleItems(saleItems);
         return saleItem;
     }

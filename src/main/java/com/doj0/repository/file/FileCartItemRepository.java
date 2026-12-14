@@ -78,7 +78,7 @@ public class FileCartItemRepository
 
             }
 
-            return loadCartItems();
+            return cartItems;
 
         } catch (IOException e) {
             throw new RuntimeException(
@@ -109,6 +109,7 @@ public class FileCartItemRepository
                         writer.write(
                             fileMapper.toCsvRow(ci)
                         );
+                        writer.newLine();
                     }
                 }
 
@@ -129,6 +130,10 @@ public class FileCartItemRepository
         List<CartItem> list = loadCartItems().get(cartId);
 
         Map<UUID, CartItem> cartItems = new HashMap<>();
+
+        if (list == null) {
+            return cartItems;
+        }
 
         for (CartItem ci : list) {
             cartItems.put(
@@ -158,7 +163,13 @@ public class FileCartItemRepository
             cartId,
             new ArrayList<>()
         );
+
+        UUID productId = ci.getProduct().getId();
+        list.removeIf(existing ->
+            existing.getProduct().getId().equals(productId)
+        );
         list.add(ci);
+        cartItems.put(cartId, list);
         
         saveCartItems(cartItems);
         
@@ -172,7 +183,12 @@ public class FileCartItemRepository
             cartId,
             new ArrayList<>()
         );
-        list.remove(ci);
+
+        UUID productId = ci.getProduct().getId();
+        list.removeIf(existing ->
+            existing.getProduct().getId().equals(productId)
+        );
+        cartItems.put(cartId, list);
 
         saveCartItems(cartItems);
     }

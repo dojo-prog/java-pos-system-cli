@@ -16,6 +16,7 @@ import java.util.UUID;
 import java.util.function.Predicate;
 
 import com.doj0.domain.enums.sort.ProductSortBy;
+import com.doj0.domain.enums.sort.SortOrder;
 import com.doj0.domain.model.Product;
 import com.doj0.dto.product.FilterProductDto;
 import com.doj0.mapper.file.ProductFileMapper;
@@ -83,6 +84,7 @@ public class FileProductRepository
                     writer.write(
                         fileMapper.toCsvRow(p)
                     );
+                    writer.newLine();
                 }
 
             }
@@ -131,19 +133,19 @@ public class FileProductRepository
             );
         }
 
-        if (filters.getOutOfStock()) {
+        if (Boolean.TRUE.equals(filters.getOutOfStock())) {
             predicate = predicate.and(
                 specification.isOutOfStock()
             );
         }
 
-        if (filters.getLowStock()) {
+        if (Boolean.TRUE.equals(filters.getLowStock())) {
             predicate = predicate.and(
                 specification.isLowOnStock()
             );
         }
 
-        if (filters.getIsActive()) {
+        if (Boolean.TRUE.equals(filters.getIsActive())) {
             predicate = predicate.and(
                 specification.isActive()
             );
@@ -153,7 +155,9 @@ public class FileProductRepository
             comparator = filters.getSortBy().getSorter();
         }
 
-        if (filters.getSortOrder() != null) {
+        if (filters.getSortOrder() != null &&
+            filters.getSortOrder() == SortOrder.DESC
+        ) {
             comparator = comparator.reversed();
         }
 
@@ -183,6 +187,7 @@ public class FileProductRepository
     public void delete(Product product) {
         Map<UUID, Product> products = loadProducts();
         products.remove(product.getId());
+        saveProducts(products);
     }
 
     @Override

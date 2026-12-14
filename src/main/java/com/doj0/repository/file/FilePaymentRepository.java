@@ -27,8 +27,8 @@ public class FilePaymentRepository
     extends  FileRepository
     implements PaymentRepository {
         
-    private final Path path = Paths.get("data/sales.csv");
-    private final Path temp = path.resolveSibling("sales.tmp");
+    private final Path path = Paths.get("data/payments.csv");
+    private final Path temp = path.resolveSibling("payments.tmp");
     private final String FILE_HEADER = "id,method,status,amountTendered,amountDue,changeAmount,paidAt";
 
     private final PaymentFileMapper fileMapper;
@@ -88,6 +88,7 @@ public class FilePaymentRepository
                     writer.write(
                         fileMapper.toCsvRow(p)
                     );
+                    writer.newLine();
                 }
             } 
 

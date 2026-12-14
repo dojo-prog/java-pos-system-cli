@@ -6,6 +6,7 @@ import java.nio.file.AtomicMoveNotSupportedException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
+import java.nio.file.StandardOpenOption;
 
 public class FileRepository {
 
@@ -14,15 +15,18 @@ public class FileRepository {
         String fileHeader,
         String entityName
     ) {
-        try (BufferedWriter writer = Files.newBufferedWriter(path)) {
+        try {
             Files.createDirectories(path.getParent());
 
-
             if (Files.notExists(path)) {
-                Files.createFile(path);
-
-                writer.write(fileHeader);
-                writer.newLine();
+                try (BufferedWriter writer = Files.newBufferedWriter(
+                    path,
+                    StandardOpenOption.CREATE_NEW,
+                    StandardOpenOption.WRITE
+                )) {
+                    writer.write(fileHeader);
+                    writer.newLine();
+                }
             } 
 
         } catch (IOException e) {

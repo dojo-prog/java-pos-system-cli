@@ -95,6 +95,7 @@ public class FileSaleRepository
                     writer.write(
                         fileMapper.toCsvRow(s)
                     );
+                    writer.newLine();
                 }
             }
             

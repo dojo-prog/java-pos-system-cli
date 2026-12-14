@@ -87,6 +87,7 @@ public class FileDiscountRepository
                     writer.write(
                         fileMapper.toCsvRow(d)
                     );
+                    writer.newLine();
                 }
 
             }
@@ -143,7 +144,7 @@ public class FileDiscountRepository
             );
         }
 
-        if (filters.getIsActive() != null) {
+        if (Boolean.TRUE.equals(filters.getIsActive())) {
             predicate = predicate.and(
                 specification.isActive()
             );
@@ -189,6 +190,7 @@ public class FileDiscountRepository
     public void delete(Discount discount) {
         Map<UUID, Discount> discounts = loadDiscounts();
         discounts.remove(discount.getId());
+        saveDiscounts(discounts);
     }
 
     @Override

@@ -32,6 +32,7 @@ public class FileCartRepository
         CartFileMapper fileMapper
     ) {
         this.fileMapper = fileMapper;
+        initializeFile(path, FILE_HEADER, "Cart");
     }
 
     @Override
@@ -78,6 +79,7 @@ public class FileCartRepository
                     writer.write(
                         fileMapper.toCsvRow(c)
                     );
+                    writer.newLine();
                 }
 
             }
