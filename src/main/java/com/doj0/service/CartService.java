@@ -75,6 +75,12 @@ public class CartService {
             .orElseThrow(() -> 
                 new ProductNotFoundException()
             );
+
+        if (quantity > product.getStockQuantity()) {
+            throw new IllegalArgumentException(
+                "Insufficient stock quantity"
+            );
+        }
         
         Map<UUID, CartItem> latestItems = getLatestCartItems();
         
@@ -108,6 +114,18 @@ public class CartService {
         );
     }
     
+    public void checkoutCart(Cart cart) {
+        cart.setCheckedOut(true);
+        cart.setUpdatedAt(LocalDateTime.now(clock));
+        cartRepository.save(cart);
+
+        if (cart.getItems() != null) {
+            for (CartItem ci : cart.getItems().values()) {
+                cartItemRepository.delete(cart.getId(), ci);
+            }
+        }
+    }
+
     public void removeFromCart(UUID productId) {
         CartItem ci = getLatestCartItems()
             .get(productId);
@@ -125,6 +143,13 @@ public class CartService {
     }
 
     public void updateCartItemQuantity(UUID productId, int quantity) {
+
+        if (quantity <= 0) {
+            throw new IllegalArgumentException(
+                "Quantity must be greater than zero"
+            );
+        }
+
         Product product = productRepository.findById(productId)
             .orElseThrow(() -> 
                 new ProductNotFoundException()
