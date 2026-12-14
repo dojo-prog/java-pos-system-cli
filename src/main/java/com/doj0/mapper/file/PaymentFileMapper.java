@@ -22,10 +22,18 @@ public class PaymentFileMapper extends FileMapper {
             UUID id = UUID.fromString(cols[0]);
             PaymentMethod method = PaymentMethod.valueOf(cols[1]);
             PaymentStatus status = PaymentStatus.valueOf(cols[2]);
-            BigDecimal amountTendered = new BigDecimal(cols[3]);
-            BigDecimal amountDue = new BigDecimal(cols[4]);
-            BigDecimal changeAmount = new BigDecimal(cols[5]);
-            LocalDateTime paidAt = LocalDateTime.parse(cols[6]);
+            BigDecimal amountTendered = cols[3].isBlank()
+                ? null
+                : new BigDecimal(cols[3]);
+            BigDecimal amountDue = cols[4].isBlank()
+                ? null
+                : new BigDecimal(cols[4]);
+            BigDecimal changeAmount = cols[5].isBlank()
+                ? null
+                : new BigDecimal(cols[5]);
+            LocalDateTime paidAt = cols[6].isBlank()
+                ? null
+                : LocalDateTime.parse(cols[6]);
 
             return new Payment(
                 id, 

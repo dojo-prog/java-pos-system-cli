@@ -28,9 +28,9 @@ public class ProductFileMapper extends FileMapper {
             LocalDateTime createdAt 
                 = LocalDateTime.parse(cols[7]);
             LocalDateTime updatedAt 
-                = resolveBlank(
-                    LocalDateTime.parse(cols[8])
-                );
+                = cols[8].isBlank()
+                    ? null
+                    : LocalDateTime.parse(cols[8]);
 
             return new Product(
                 id, 

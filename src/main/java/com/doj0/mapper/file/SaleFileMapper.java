@@ -30,9 +30,9 @@ public class SaleFileMapper extends FileMapper {
             BigDecimal totalAmount = new BigDecimal(cols[4]);
             UUID paymentId = UUID.fromString(cols[5]);
             SaleStatus status = SaleStatus.valueOf(cols[6]);
-            LocalDateTime completedAt = resolveBlank(
-                LocalDateTime.parse(cols[7])
-            );
+            LocalDateTime completedAt = cols[7].isBlank()
+                ? null
+                : LocalDateTime.parse(cols[7]);
 
             return new Sale(
                 id, 

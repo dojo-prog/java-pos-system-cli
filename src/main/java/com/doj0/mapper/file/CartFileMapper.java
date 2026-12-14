@@ -19,9 +19,9 @@ public class CartFileMapper extends FileMapper {
         try {
             UUID id = UUID.fromString(cols[0]);
             LocalDateTime createdAt = LocalDateTime.parse(cols[1]);
-            LocalDateTime updatedAt = resolveBlank(
-                LocalDateTime.parse(cols[2])
-            );
+            LocalDateTime updatedAt = cols[2].isBlank()
+                ? null
+                : LocalDateTime.parse(cols[2]);
             boolean checkedOut = Boolean.parseBoolean(cols[3]);
 
             return new Cart(
